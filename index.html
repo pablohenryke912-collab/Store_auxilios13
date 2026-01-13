@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brayan Production - Menu</title>
+    <style>
+        :root {
+            --neon-purple: #bc13fe;
+            --neon-blue: #00f2ff;
+            --bg-dark: #0a0a0c;
+            --panel-bg: rgba(15, 15, 20, 0.95);
+        }
+
+        body {
+            background-color: #1a1a1a; /* Simulação de fundo de jogo */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+        }
+
+        /* Painel Principal */
+        .menu-container {
+            width: 320px;
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-purple);
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cabeçalho */
+        .header {
+            background: linear-gradient(90deg, var(--neon-purple), #6a11cb);
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #000;
+        }
+
+        /* Nome da Produção */
+        .production-name {
+            text-align: center;
+            font-size: 10px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+            letter-spacing: 2px;
+        }
+
+        /* Conteúdo do Menu */
+        .content {
+            padding: 15px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+            display: block;
+            border-left: 3px solid var(--neon-blue);
+            padding-left: 8px;
+        }
+
+        /* Estilização dos Toggles/Checkboxes */
+        .option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .option span {
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 18px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 12px; width: 12px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--neon-purple); box-shadow: 0 0 8px var(--neon-purple); }
+        input:checked + .slider:before { transform: translateX(16px); }
+
+        /* Estilização dos Sliders de Range */
+        .range-container {
+            margin: 15px 0;
+        }
+
+        .range-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: var(--neon-blue);
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--neon-blue);
+            background: #333;
+            cursor: pointer;
+        }
+
+        hr { border: 0; border-top: 1px solid #333; margin: 15px 0; }
+
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        <div class="header">
+            <span>▼ BRAYAN CHEATS MOD</span>
+            <span>✕</span>
+        </div>
+        
+        <div class="production-name">Produced by Brayan</div>
+
+        <div class="content">
+            
+            <span class="section-title">COMBATE</span>
+            
+            <label class="option">
+                <span>AIMBOT</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </label>
+
+            <label class="option">
+                <span>AIMLOK</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </label>
+
+            <label class="option">
+                <span>NORECOIL</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </label>
+
+            <div class="range-container">
+                <div class="range-label">
+                    <span>AIMFOV</span>
+                    <span id="fov-val">50</span>
+                </div>
+                <input type="range" min="0" max="100" value="50" oninput="document.getElementById('fov-val').innerText = this.value">
+            </div>
+
+            <hr>
+
+            <span class="section-title">VISÃO E ESP</span>
+
+            <div class="range-container">
+                <div class="range-label">
+                    <span>ESP DISTANCE</span>
+                    <span id="esp-val">80</span>
+                </div>
+                <input type="range" min="0" max="100" value="80" oninput="document.getElementById('esp-val').innerText = this.value">
+            </div>
+
+            <label class="option">
+                <span>ESP LINHA</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </label>
+
+            <label class="option">
+                <span>ESP CAIXA</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </label>
+
+            <hr>
+
+            <span class="section-title">OUTROS</span>
+
+            <label class="option">
+                <span>VELOCIDADE</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </label>
+
+            <label class="option">
+                <span>PULO DUPLO</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </label>
+
+        </div>
+    </div>
+
+</body>
+</html>
